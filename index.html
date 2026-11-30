@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT & Web Dev Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="pulse-dot"></span>
+            DevHub<span>.kg</span>
+        </div>
+        <nav class="nav-links" aria-label="Негизги навигация">
+            <button type="button" class="nav-btn active" onclick="showSection('home', this)" data-lang="nav_home">1. Башкы бет</button>
+            <button type="button" class="nav-btn" onclick="showSection('topics', this)" data-lang="nav_topics">2. Практика (7 тема)</button>
+            <button type="button" class="nav-btn" onclick="showSection('career', this)" data-lang="nav_career">3. Карьера & Байланыш</button>
+        </nav>
+        <div class="nav-controls">
+            <button type="button" id="themeToggle" class="icon-btn" title="Тема" aria-label="Теманы алмаштыруу">🌙</button>
+            <button type="button" id="settingsToggle" class="icon-btn" title="Жөндөөлөр" aria-label="Жөндөөлөрдү ачуу">⚙️</button>
+        </div>
+    </header>
+
+    <aside id="settingsPanel" class="settings-panel" aria-label="Сайттын жөндөөлөрү">
+        <div class="settings-header">
+            <h3 data-lang="set_title">Сайттын жөндөөлөрү</h3>
+            <button type="button" id="closeSettings" class="close-btn" aria-label="Жабуу">&times;</button>
+        </div>
+        
+        <div class="setting-group">
+            <label for="langSelect" data-lang="set_lang">Тилди тандоо:</label>
+            <select id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="ky">Кыргызча</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+
+        <div class="setting-group">
+            <span class="group-title" data-lang="set_color">Негизги түс:</span>
+            <div class="color-options">
+                <button type="button" class="color-dot" style="background:#6366f1" onclick="changeAccent('#6366f1')" aria-label="Индиго"></button>
+                <button type="button" class="color-dot" style="background:#10b981" onclick="changeAccent('#10b981')" aria-label="Жашыл"></button>
+                <button type="button" class="color-dot" style="background:#f59e0b" onclick="changeAccent('#f59e0b')" aria-label="Сары"></button>
+                <button type="button" class="color-dot" style="background:#ec4899" onclick="changeAccent('#ec4899')" aria-label="Кызгылт"></button>
+                <button type="button" class="color-dot" style="background:#3b82f6" onclick="changeAccent('#3b82f6')" aria-label="Көк"></button>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <label for="fontSelect" data-lang="set_font">Шрифт түрү:</label>
+            <select id="fontSelect" onchange="changeFont(this.value)">
+                <option value="system-ui, -apple-system, sans-serif">Стандарттуу (Sans-Serif)</option>
+                <option value="'Courier New', monospace">Программисттик (Monospace)</option>
+                <option value="Georgia, serif">Классикалык (Serif)</option>
+            </select>
+        </div>
+
+        <div class="setting-group">
+            <label for="scaleRange" data-lang="set_scale">Өлчөм (Масштаб):</label>
+            <div class="range-row">
+                <input type="range" id="scaleRange" min="0.85" max="1.2" step="0.05" value="1" oninput="changeScale(this.value)">
+                <span id="scaleVal">100%</span>
+            </div>
+        </div>
+
+        <div class="setting-group">
+            <span class="group-title" data-lang="set_theme">Көрүнүш (Тема):</span>
+            <div class="theme-btns">
+                <button type="button" onclick="setTheme('light')">☀️ Ак</button>
+                <button type="button" onclick="setTheme('dark')">🌙 Кара</button>
+            </div>
+        </div>
+
+        <button type="button" class="reset-btn full-reset" onclick="resetAllSettings()">Баштапкы абалга кайтаруу</button>
+    </aside>
+
+    <main class="container">
+
+        <section id="home" class="page-section active-section">
+            <div class="hero-card">
+                <div class="hero-content">
+                    <span class="badge" data-lang="hero_badge">IT & Веб-программалоо</span>
+                    <h1 data-lang="hero_title">Заманбап технологиялар жана программалоо дүйнөсү</h1>
+                    <p data-lang="hero_desc">Программалоо — бул жөн гана код жазуу эмес, бул келечектин санариптик архитектурасын куруу. Веб-иштеп чыгуу, жасалма интеллект жана булуттук технологиялар күн сайын дүйнөнү өзгөртүүдө.</p>
+                    <div class="hero-actions">
+                        <button type="button" class="primary-btn" onclick="document.querySelectorAll('.nav-btn')[1].click()" data-lang="hero_btn">Окууну баштоо →</button>
+                        <div class="live-code-box">
+                            <span class="code-dot red"></span>
+                            <span class="code-dot yellow"></span>
+                            <span class="code-dot green"></span>
+                            <code id="typingCode">const future = "Web & AI";</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=75" alt="Код жазуу экраны" class="hero-img" loading="lazy">
+                    <div class="floating-stat stat-top">⚡ 99.9% Fast</div>
+                    <div class="floating-stat stat-bottom">🚀 Stack 2026</div>
+                </div>
+            </div>
+
+            <div class="section-header-line">
+                <h2 class="section-heading" data-lang="news_heading">IT өнүгүүсү жана дүйнөлүк жаңылыктар</h2>
+                <span class="live-tag"><span class="pulse-dot"></span> LIVE</span>
+            </div>
+            
+            <div class="news-grid">
+                <article class="card news-card">
+                    <div class="card-img-box">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=500&q=75" alt="Жасалма интеллект" loading="lazy">
+                        <span class="img-badge">AI & Web</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 data-lang="news1_title">Жасалма интеллект веб-иштеп чыгууда</h3>
+                        <p data-lang="news1_desc">2026-жылга карата нейротармактар код жазууну, тестирлөөнү жана UI/UX дизайнды автоматташтыруунун негизги куралына айланды.</p>
+                    </div>
+                </article>
+                <article class="card news-card">
+                    <div class="card-img-box">
+                        <img src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=500&q=75" alt="Frontend жана CSS" loading="lazy">
+                        <span class="img-badge">Frontend</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 data-lang="news2_title">Жаңы муундагы CSS жана браузерлер</h3>
+                        <p data-lang="news2_desc">Заманбап CSS мүмкүнчүлүктөрү JavaScript'сиз эле татаал анимацияларды жана адаптивдүү торлорду түзүүгө жол ачууда.</p>
+                    </div>
+                </article>
+                <article class="card news-card">
+                    <div class="card-img-box">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=500&q=75" alt="Булуттук серверлер" loading="lazy">
+                        <span class="img-badge">Cloud & Security</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 data-lang="news3_title">Киберкоопсуздук жана булуттук серверлер</h3>
+                        <p data-lang="news3_desc">Дүйнөлүк IT компаниялар маалыматтарды коргоо жана серверсиз (Serverless) архитектурага массалык түрдө өтүүдө.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="topics" class="page-section">
+            <div class="topics-header">
+                <h2 class="section-heading" data-lang="topics_title">| 7 практикалык темалар</h2>
+                <p data-lang="topics_sub">Теманы ачып, даяр кодду көчүрүңүз, өзгөртүңүз жана ошол жерден текшериңиз.</p>
+            </div>
+
+            <div class="topics-grid">
+                <div class="card topic-card" role="button" tabindex="0" onclick="openTopicModal(1)" onkeydown="handleCardKey(event, 1)">
+                    <span class="num-badge" style="background:#7c3aed;">01</span>
+                    <div class="topic-icon">🧊</div>
+                    <h3>Flexbox негиздери</h3>
+                    <p>Контейнер, item, axis жана alignment.</p>
+                    <button type="button" class="btn-more">Көдтү ачуу ⌄</button>
+                </div>
+
+                <div class="card topic-card" role="button" tabindex="0" onclick="openTopicModal(2)" onkeydown="handleCardKey(event, 2)">
+                    <span class="num-badge" style="background:#0ea5e9;">02</span>
+                    <div class="topic-icon">📐</div>
+                    <h3>Flexbox layout</h3>
+                    <p>Responsive торлор жана карточкалар.</p>
+                    <button type="button" class="btn-more">Көдтү ачуу ⌄</button>
+                </div>
+
+                <div class="card topic-card" role="button" tabindex="0" onclick="openTopicModal(3)" onkeydown="handleCardKey(event, 3)">
+                    <span class="num-badge" style="background:#10b981;">03</span>
+                    <div class="topic-icon">🪄</div>
+                    <h3>CSS анимациялар</h3>
+                    <p>Hover, өтүүлөр жана keyframes.</p>
+                    <button type="button" class="btn-more">Көдтү ачуу ⌄</button>
+                </div>
+
+                <div class="card topic-card" role="button" tabindex="0" onclick="openTopicModal(4)" onkeydown="handleCardKey(event, 4)">
+                    <span class="num-badge" style="background:#f59e0b;">04</span>
+                    <div class="topic-icon">⚙️</div>
+                    <h3>CSS Custom Properties</h3>
+                    <p>Өзгөрмөлөр жана дизайн системасы.</p>
+                    <button type="button" class="btn-more">Көдтү ачуу ⌄</button>
+                </div>
+
+                <div class="card topic-card" role="button" tabindex="0" onclick="openTopicModal(5)" onkeydown="handleCardKey(event, 5)">
+                    <span class="num-badge" style="background:#6366f1;">05</span>
+                    <div class="topic-icon">☀️🌙</div>
+                    <h3>Light / Dark темалары</h3>
+                    <p>Түстөрдү которуу жана тема.</p>
+                    <button type="button" class="btn-more">Көдтү ачуу ⌄</button>
+                </div>
+
+                <div class="card topic-card" role="button" tabindex="0" onclick="openTopicModal(6)" onkeydown="handleCardKey(event, 6)">
+                    <span class="num-badge" style="background:#14b8a6;">06</span>
+                    <div class="topic-icon">💻📱</div>
+                    <h3>Responsive дизайн</h3>
+                    <p>Mobile-first жана адаптивдүү layout.</p>
+                    <button type="button" class="btn-more">Көдтү ачуу ⌄</button>
+                </div>
+
+                <div class="card topic-card" role="button" tabindex="0" onclick="openTopicModal(7)" onkeydown="handleCardKey(event, 7)">
+                    <span class="num-badge" style="background:#ec4899;">07</span>
+                    <div class="topic-icon">👥✨</div>
+                    <h3>UX визуалдык оптималдаштыруу</h3>
+                    <p>Контраст, иерархия жана жеткиликтүүлүк.</p>
+                    <button type="button" class="btn-more">Көдтү ачуу ⌄</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="career" class="page-section">
+            <div class="career-banner">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=75" alt="IT команда" loading="lazy">
+                <div class="banner-overlay">
+                    <h2>IT Коомчулукка кошулуңуз</h2>
+                    <p>Мыкты адистер менен тажрыйба алмашып, кыялыңыздагы жумушту табыңыз</p>
+                </div>
+            </div>
+
+            <div class="career-grid">
+                <div class="card form-card">
+                    <h3 data-lang="reg_title">Сайтка катталуу</h3>
+                    <form onsubmit="handleForm(event, 'Катталуу ийгиликтүү аяктады!')">
+                        <input type="text" placeholder="Аты-жөнүңүз" required>
+                        <input type="email" placeholder="Электрондук почта (Email)" required>
+                        <input type="password" placeholder="Сыр сөз (Пароль)" required>
+                        <select aria-label="Багытты тандоо">
+                            <option>Frontend Developer</option>
+                            <option>Backend Developer</option>
+                            <option>Fullstack Developer</option>
+                            <option>UI/UX Designer</option>
+                        </select>
+                        <button type="submit" class="primary-btn" data-lang="reg_btn">Катталуу</button>
+                    </form>
+                </div>
+
+                <div class="card vacancy-card">
+                    <h3 data-lang="vac_title">Актуалдуу IT вакансиялар</h3>
+                    <div class="vacancy-item">
+                        <div class="vac-info">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=75" alt="HR адис" class="hr-avatar" loading="lazy">
+                            <div>
+                                <h4>Junior Frontend Developer</h4>
+                                <p>HTML, CSS, JS • Remote</p>
+                            </div>
+                        </div>
+                        <button type="button" class="primary-btn small-btn" onclick="openChatModal('Junior Frontend Developer')">Сүйлөшүү</button>
+                    </div>
+                    <div class="vacancy-item">
+                        <div class="vac-info">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=75" alt="HR адис" class="hr-avatar" loading="lazy">
+                            <div>
+                                <h4>Middle React / Node.js Dev</h4>
+                                <p>Fullstack • Бишкек / Онлайн</p>
+                            </div>
+                        </div>
+                        <button type="button" class="primary-btn small-btn" onclick="openChatModal('Middle React / Node.js Dev')">Сүйлөшүү</button>
+                    </div>
+                    <div class="vacancy-item">
+                        <div class="vac-info">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=75" alt="HR адис" class="hr-avatar" loading="lazy">
+                            <div>
+                                <h4>Web UI/UX Дизайнер</h4>
+                                <p>Figma, CSS Grid • Толук эмес күн</p>
+                            </div>
+                        </div>
+                        <button type="button" class="primary-btn small-btn" onclick="openChatModal('Web UI/UX Дизайнер')">Сүйлөшүү</button>
+                    </div>
+                </div>
+
+                <div class="card feedback-card">
+                    <h3 data-lang="fb_title">Пикир калтыруу</h3>
+                    <form onsubmit="addFeedback(event)">
+                        <input type="text" id="fbName" placeholder="Сиздин атыңыз" required>
+                        <textarea id="fbText" rows="3" placeholder="Сайт же IT боюнча оюңузду жазыңыз..." required></textarea>
+                        <button type="submit" class="primary-btn" data-lang="fb_btn">Жөнөтүү</button>
+                    </form>
+                    <div id="feedbackList" class="feedback-list">
+                        <div class="fb-item"><strong>Амантур:</strong> Сайттын дизайны жана жөндөөлөрү абдан ыңгайлуу экен!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" onclick="closeModal(event)">
+        <div class="modal-box modal-wide">
+            <button type="button" class="modal-close" aria-label="Терезени жабуу" onclick="forceCloseModal()">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        var topicsData = {
+            1: {
+                num: "01",
+                title: "Flexbox негиздери",
+                desc: "Начинающийлер үчүн: «Үлгү кодду көчүрүү» баскычын басып, даяр кодду коюңуз же өзүңүз жазып «Кодду текшерүү» менен текшериңиз.",
+                starterCss: "",
+                solutionCss: "display: flex;\njustify-content: center;\nalign-items: center;\ngap: 20px;",
+                quickSnippet: "justify-content: space-between;\ngap: 12px;",
+                checkWords: ["display", "flex"]
+            },
+            2: {
+                num: "02",
+                title: "Flexbox layout",
+                desc: "Блоктордун саптан сапка өтүүсүн (flex-wrap) жана аралыгын (gap) орнотуңуз.",
+                starterCss: "",
+                solutionCss: "display: flex;\nflex-wrap: wrap;\ngap: 16px;\njustify-content: center;",
+                quickSnippet: "flex-wrap: wrap;\ngap: 18px;",
+                checkWords: ["flex-wrap", "gap"]
+            },
+            3: {
+                num: "03",
+                title: "CSS анимациялар",
+                desc: "Блокту чоңойтуп же жылдыруу үчүн transform касиетин колдонуңуз.",
+                starterCss: "",
+                solutionCss: "transform: translateY(-6px) scale(1.06);\nborder-radius: 18px;\nbox-shadow: 0 10px 20px rgba(99,102,241,0.35);",
+                quickSnippet: "transform: scale(1.08);\nborder-radius: 20px;",
+                checkWords: ["transform"]
+            },
+            4: {
+                num: "04",
+                title: "CSS Custom Properties",
+                desc: "Өзгөрмө (--box-bg) түзүп, аны var(--box-bg) менен блокко бериңиз.",
+                starterCss: "",
+                solutionCss: "--box-bg: #10b981;\nbackground: var(--box-bg);\npadding: 20px;\nborder-radius: 14px;",
+                quickSnippet: "--box-bg: #f59e0b;\nbackground: var(--box-bg);",
+                checkWords: ["--box-bg", "var(--box-bg)"]
+            },
+            5: {
+                num: "05",
+                title: "Light / Dark темалары",
+                desc: "Караңгы фон (background) жана ачык текст түсүн (color) орнотуңуз.",
+                starterCss: "",
+                solutionCss: "background: #0f172a;\ncolor: #f8fafc;\nborder: 2px solid #38bdf8;",
+                quickSnippet: "background: #ffffff;\ncolor: #0f172a;",
+                checkWords: ["background", "color"]
+            },
+            6: {
+                num: "06",
+                title: "Responsive дизайн",
+                desc: "Блоктун туурасын (width) жана ички аралыгын (padding) ыңгайлаштырыңыз.",
+                starterCss: "",
+                solutionCss: "width: 100%;\nmax-width: 320px;\npadding: 22px;\nborder-radius: 14px;",
+                quickSnippet: "max-width: 240px;\npadding: 24px;",
+                checkWords: ["width", "padding"]
+            },
+            7: {
+                num: "07",
+                title: "UX визуалдык оптималдаштыруу",
+                desc: "Шрифт өлчөмүн (font-size) жана түсүн (color) таза окула тургандай кылыңыз.",
+                starterCss: "",
+                solutionCss: "font-size: 19px;\nfont-weight: 700;\nbackground: #6366f1;\ncolor: #ffffff;\npadding: 18px 24px;",
+                quickSnippet: "font-size: 20px;\ncolor: #ffffff;",
+                checkWords: ["font-size", "color"]
+            }
+        };
+
+        function handleCardKey(e, id) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openTopicModal(id);
+            }
+        }
+
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.page-section').forEach(function(sec) {
+                sec.classList.remove('active-section');
+            });
+            document.querySelectorAll('.nav-btn').forEach(function(b) {
+                b.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active-section');
+            if (btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openTopicModal(id) {
+            var data = topicsData[id];
+            var html = '<span class="badge">Практика #' + data.num + '</span>' +
+                '<h2 style="margin: 8px 0;">' + data.title + '</h2>' +
+                '<p style="margin-bottom: 14px; line-height: 1.5; color: var(--text-muted);">' + data.desc + '</p>' +
+                '<div class="lab-grid">' +
+                    '<div class="lab-editor">' +
+                        '<div class="editor-top-bar">' +
+                            '<label for="liveCssInput" class="lab-label">CSS Код редактору:</label>' +
+                            '<div class="top-mini-actions">' +
+                                '<button type="button" class="copy-sample-btn" onclick="copySampleCode(' + id + ')">📋 Үлгү кодду көчүрүү</button>' +
+                                '<button type="button" class="reset-btn" onclick="insertQuickSnippet(' + id + ')">+ Кошумча</button>' +
+                            '</div>' +
+                        '</div>' +
+                        '<textarea id="liveCssInput" class="code-textarea" rows="6" placeholder="CSS код жазыңыз же «Үлгү кодду көчүрүү» баскычын басыңыз..." oninput="runTopicCode(' + id + ')">' + data.starterCss + '</textarea>' +
+                        '<div class="lab-btns">' +
+                            '<button type="button" class="primary-btn small-btn" onclick="checkTopicTask(' + id + ')">✓ Кодду текшерүү</button>' +
+                            '<button type="button" class="reset-btn" onclick="resetTopicCode(' + id + ')">Тазалоо</button>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="lab-preview-wrap">' +
+                        '<span class="lab-label">Жандуу натыйжа:</span>' +
+                        '<div id="liveStage" class="live-stage">' +
+                            '<div id="liveTarget" class="live-target"></div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div id="taskResult" class="task-box" style="margin-top: 14px;">Керектүү касиеттер: ' + data.checkWords.join(', ') + '</div>';
+
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('modalOverlay').classList.add('open');
+            runTopicCode(id);
+        }
+
+        function copySampleCode(id) {
+            var sample = topicsData[id].solutionCss;
+            var textarea = document.getElementById('liveCssInput');
+            textarea.value = sample;
+            runTopicCode(id);
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(sample).catch(function() {});
+            }
+
+            document.getElementById('taskResult').innerHTML = '📋 Үлгү код коюлду жана көчүрүлдү! Эми «Кодду текшерүү» баскычын басыңыз.';
+        }
+
+        function insertQuickSnippet(id) {
+            var textarea = document.getElementById('liveCssInput');
+            var extra = topicsData[id].quickSnippet;
+            textarea.value = textarea.value ? (textarea.value + "\n" + extra) : extra;
+            runTopicCode(id);
+        }
+
+        function runTopicCode(id) {
+            var cssVal = document.getElementById('liveCssInput').value;
+            var target = document.getElementById('liveTarget');
+            target.setAttribute('style', cssVal);
+
+            if (id === 1 || id === 2) {
+                target.innerHTML = '<span class="mini-box">1</span><span class="mini-box">2</span><span class="mini-box">3</span>';
+            } else {
+                target.innerHTML = '<span class="mini-box">Текшерүү блогу</span>';
+            }
+        }
+
+        function resetTopicCode(id) {
+            document.getElementById('liveCssInput').value = '';
+            document.getElementById('taskResult').innerHTML = 'Редактор тазаланды. Керектүү касиеттер: ' + topicsData[id].checkWords.join(', ');
+            runTopicCode(id);
+        }
+
+        function checkTopicTask(id) {
+            var rawVal = document.getElementById('liveCssInput').value.trim();
+            var resBox = document.getElementById('taskResult');
+
+            if (!rawVal) {
+                resBox.innerHTML = '❌ Код жазылган эмес! «Үлгү кодду көчүрүү» баскычын басып же өзүңүз код жазыңыз.';
+                return;
+            }
+
+            var cssVal = rawVal.toLowerCase();
+            var req = topicsData[id].checkWords;
+            var missing = [];
+
+            for (var i = 0; i < req.length; i++) {
+                if (cssVal.indexOf(req[i].toLowerCase()) === -1) {
+                    missing.push(req[i]);
+                }
+            }
+
+            if (missing.length === 0) {
+                resBox.innerHTML = '✅ Текшерүү ийгиликтүү өттү! Код туура жазылган жана натыйжа көрүнүп турат.';
+            } else {
+                resBox.innerHTML = '⚠️ Төмөнкү касиетти кошуңуз: <strong>' + missing.join(', ') + '</strong>';
+            }
+        }
+
+        function openChatModal(jobTitle) {
+            var html = '<span class="badge">HR Бөлүмү</span>' +
+                '<h2 style="margin: 8px 0;">' + jobTitle + '</h2>' +
+                '<p style="margin-bottom: 14px;">Бул вакансия боюнча суроолоруңузду же байланыш номериңизди калтырыңыз:</p>' +
+                '<form onsubmit="handleForm(event, \'Билдирүүңүз HR адисине жөнөтүлдү!\')">' +
+                '<input type="text" placeholder="Атыңыз жана Телеграм/Телефон номериңиз" required>' +
+                '<textarea rows="3" placeholder="Өзүңүз тууралуу кыскача..." required></textarea>' +
+                '<button type="submit" class="primary-btn">Маектешүүгө жазылуу</button>' +
+                '</form>';
+
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('modalOverlay').classList.add('open');
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'modalOverlay') forceCloseModal();
+        }
+        function forceCloseModal() {
+            document.getElementById('modalOverlay').classList.remove('open');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                forceCloseModal();
+                settingsPanel.classList.remove('open');
+            }
+        });
+
+        var settingsPanel = document.getElementById('settingsPanel');
+        document.getElementById('settingsToggle').onclick = function() {
+            settingsPanel.classList.toggle('open');
+        };
+        document.getElementById('closeSettings').onclick = function() {
+            settingsPanel.classList.remove('open');
+        };
+
+        function savePrefs() {
+            try {
+                localStorage.setItem('devhub_prefs', JSON.stringify({
+                    dark: document.body.classList.contains('dark-theme'),
+                    accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
+                    font: document.getElementById('fontSelect').value,
+                    scale: document.getElementById('scaleRange').value,
+                    lang: document.getElementById('langSelect').value
+                }));
+            } catch (err) {}
+        }
+
+        function setTheme(mode, skipSave) {
+            if (mode === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.getElementById('themeToggle').textContent = '☀️';
+            } else {
+                document.body.classList.remove('dark-theme');
+                document.getElementById('themeToggle').textContent = '🌙';
+            }
+            if (!skipSave) savePrefs();
+        }
+
+        document.getElementById('themeToggle').onclick = function() {
+            var isDark = document.body.classList.contains('dark-theme');
+            setTheme(isDark ? 'light' : 'dark');
+        };
+
+        function changeAccent(color, skipSave) {
+            document.documentElement.style.setProperty('--accent', color);
+            if (!skipSave) savePrefs();
+        }
+
+        function changeFont(font, skipSave) {
+            document.documentElement.style.setProperty('--font-main', font);
+            document.getElementById('fontSelect').value = font;
+            if (!skipSave) savePrefs();
+        }
+
+        function changeScale(val, skipSave) {
+            document.documentElement.style.setProperty('--ui-scale', val);
+            document.getElementById('scaleRange').value = val;
+            document.getElementById('scaleVal').textContent = Math.round(val * 100) + '%';
+            if (!skipSave) savePrefs();
+        }
+
+        function resetAllSettings() {
+            setTheme('light', true);
+            changeAccent('#6366f1', true);
+            changeFont('system-ui, -apple-system, sans-serif', true);
+            changeScale(1, true);
+            changeLanguage('ky', true);
+            savePrefs();
+        }
+
+        var codeSnippets = [
+            'const future = "Web & AI";',
+            'display: flex; gap: 20px;',
+            'npm run build --prod',
+            'git push origin main'
+        ];
+        var snippetIdx = 0;
+        setInterval(function() {
+            snippetIdx = (snippetIdx + 1) % codeSnippets.length;
+            var codeEl = document.getElementById('typingCode');
+            if (codeEl) codeEl.textContent = codeSnippets[snippetIdx];
+        }, 3000);
+
+        var translations = {
+            ky: {
+                nav_home: "1. Башкы бет",
+                nav_topics: "2. Практика (7 тема)",
+                nav_career: "3. Карьера & Байланыш",
+                hero_badge: "IT & Веб-программалоо",
+                hero_title: "Заманбап технологиялар жана программалоо дүйнөсү",
+                hero_desc: "Программалоо — бул жөн гана код жазуу эмес, бул келечектин санариптик архитектурасын куруу. Веб-иштеп чыгуу, жасалма интеллект жана булуттук технологиялар күн сайын дүйнөнү өзгөртүүдө.",
+                hero_btn: "Окууну баштоо →",
+                news_heading: "IT өнүгүүсү жана дүйнөлүк жаңылыктар",
+                topics_title: "| 7 практикалык темалар",
+                topics_sub: "Теманы ачып, даяр кодду көчүрүңүз, өзгөртүңүз жана ошол жерден текшериңиз.",
+                reg_title: "Сайтка катталуу",
+                reg_btn: "Катталуу",
+                vac_title: "Актуалдуу IT вакансиялар",
+                fb_title: "Пикир калтыруу",
+                fb_btn: "Жөнөтүү",
+                set_title: "Сайттын жөндөөлөрү",
+                set_lang: "Тилди тандоо:",
+                set_color: "Негизги түс:",
+                set_font: "Шрифт түрү:",
+                set_scale: "Өлчөм (Масштаб):",
+                set_theme: "Көрүнүш (Тема):"
+            },
+            ru: {
+                nav_home: "1. Главная",
+                nav_topics: "2. Практика (7 тем)",
+                nav_career: "3. Карьера и Связь",
+                hero_badge: "IT и Веб-разработка",
+                hero_title: "Мир современных технологий и программирования",
+                hero_desc: "Программирование — это не просто написание кода, это создание цифровой архитектуры будущего. Веб-разработка, ИИ и облачные технологии меняют мир каждый день.",
+                hero_btn: "Начать обучение →",
+                news_heading: "Развитие IT и мировые новости",
+                topics_title: "| 7 практических тем",
+                topics_sub: "Откройте тему, скопируйте пример кода, измените и проверьте на месте.",
+                reg_title: "Регистрация на сайте",
+                reg_btn: "Зарегистрироваться",
+                vac_title: "Актуальные IT вакансии",
+                fb_title: "Оставить отзыв",
+                fb_btn: "Отправить",
+                set_title: "Настройки сайта",
+                set_lang: "Выбор языка:",
+                set_color: "Основной цвет:",
+                set_font: "Тип шрифта:",
+                set_scale: "Размер (Масштаб):",
+                set_theme: "Оформление (Тема):"
+            },
+            en: {
+                nav_home: "1. Home",
+                nav_topics: "2. Practice (7 Topics)",
+                nav_career: "3. Career & Contact",
+                hero_badge: "IT & Web Development",
+                hero_title: "World of Modern Technologies and Programming",
+                hero_desc: "Programming is not just writing code, it is building the digital architecture of the future. Web development, AI, and cloud technologies change the world every day.",
+                hero_btn: "Start Learning →",
+                news_heading: "IT Evolution & Global News",
+                topics_title: "| 7 Practical Topics",
+                topics_sub: "Open a topic, copy the sample code, edit it, and test it right there.",
+                reg_title: "Register on Site",
+                reg_btn: "Sign Up",
+                vac_title: "Open IT Vacancies",
+                fb_title: "Leave Feedback",
+                fb_btn: "Submit",
+                set_title: "Site Settings",
+                set_lang: "Choose Language:",
+                set_color: "Accent Color:",
+                set_font: "Font Family:",
+                set_scale: "Scale Size:",
+                set_theme: "Appearance (Theme):"
+            }
+        };
+
+        function changeLanguage(lang, skipSave) {
+            document.getElementById('langSelect').value = lang;
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                var key = el.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            if (!skipSave) savePrefs();
+        }
+
+        function handleForm(e, msg) {
+            e.preventDefault();
+            alert(msg);
+            e.target.reset();
+            forceCloseModal();
+        }
+
+        function addFeedback(e) {
+            e.preventDefault();
+            var name = document.getElementById('fbName').value;
+            var text = document.getElementById('fbText').value;
+            var list = document.getElementById('feedbackList');
+            var item = document.createElement('div');
+            item.className = 'fb-item';
+            item.innerHTML = '<strong>' + name + ':</strong> ' + text;
+            list.prepend(item);
+            e.target.reset();
+        }
+
+        (function loadSavedPrefs() {
+            try {
+                var raw = localStorage.getItem('devhub_prefs');
+                if (!raw) return;
+                var p = JSON.parse(raw);
+                setTheme(p.dark ? 'dark' : 'light', true);
+                if (p.accent) changeAccent(p.accent, true);
+                if (p.font) changeFont(p.font, true);
+                if (p.scale) changeScale(p.scale, true);
+                if (p.lang) changeLanguage(p.lang, true);
+            } catch (err) {}
+        })();
+    </script>
+</body>
+</html>
